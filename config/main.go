@@ -21,6 +21,7 @@ type ExtractionConfiguration struct {
 	ExtractPictures bool `yaml:"pictures"`
 	ExtractRaws     bool `yaml:"raws"`
 	ExtractMovies   bool `yaml:"movies"`
+	IncludeHidden   bool `yaml:"include_hidden"`
 
 	SourcePath string `yaml:",omitempty"`
 

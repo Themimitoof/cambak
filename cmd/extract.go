@@ -95,6 +95,7 @@ func init() {
 	extractCmd.Flags().BoolP("pictures", "P", false, "Import pictures files")
 	extractCmd.Flags().BoolP("raws", "R", false, "Import RAWs files")
 	extractCmd.Flags().BoolP("movies", "M", false, "Import movies files")
+	extractCmd.Flags().Bool("include-hidden", false, "Include media in dot-prefixed files and directories")
 	// extractCmd.Flags().StringP("date", "d", "", "Specify a date or a range to extract (not yet implemented)")
 	// extractCmd.Flags().StringP("rate", "r", "", "Specify a rate or a rating range to extract (not yet implemented)")
 
@@ -146,7 +147,9 @@ func superchargeConf(cmd *cobra.Command, args []string) cb_config.Configuration 
 	}
 
 	// Extraction filters
-	// ...
+	if cmd.Flags().Changed("include-hidden") {
+		conf.Extract.IncludeHidden, _ = cmd.Flags().GetBool("include-hidden")
+	}
 
 	// Conflict management
 	skipFlag, _ := cmd.Flags().GetBool("skip")

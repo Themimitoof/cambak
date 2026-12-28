@@ -128,6 +128,7 @@ Flags:
       --dry-run         Only log what the extractor will do if this flag was not set
   -f, --format string   Structure format in the destination folder.
   -h, --help            help for extract
+      --include-hidden  Include media in dot-prefixed files and directories
   -m, --merge           Merge the source file if it already exists in the destination folder
   -M, --movies          Import movies files
   -n, --name string     Name of the camera
@@ -140,6 +141,8 @@ Global Flags:
 ```
 
 **Note:** the command extract can also be invoked with the alias `copy` or `cp`.
+
+By default, Cambak skips files and directories whose names start with a dot, such as `.thumbnails`. Use `--include-hidden` to include hidden media, or `--include-hidden=false` to override an enabled configuration setting. Names starting with `.Trash` and entries named `.DS_Store` are always skipped.
 
 To start your first job, plug a SD Card on your computer (or use a local folder that contains images, RAW files and/or movies from a Digital Camera) and run the below command:
 
@@ -197,6 +200,7 @@ extract:
     pictures: true
     raws: true
     movies: true
+    include_hidden: false
     destination: ""
     format: '%y/%m-%d/%n/%t'
     conflict: skip
@@ -210,6 +214,7 @@ extract:
 | `pictures` | `boolean` | Specify if we want by default to extract pictures |
 | `raws` | `boolean` | Specify if we want by default to extract RAW pictures files |
 | `movies` | `boolean` | Specify if we want by default to extract movies |
+| `include_hidden` | `boolean` | Include supported media with dot-prefixed names or inside dot-prefixed directories (default `false`). |
 | `destination` | `string (path)` | Specify the default destination path |
 | `format` | `string` | Specify the folder structure in the destination folder. See _[Customize the destination structure](#customize-the-destination-structure)_ for more information |
 | `conflict` | `string` | Specify how to handle conflict files if it already exist in the destination folder. Two values are available : `skip` and `merge` (default: `skip`). |
